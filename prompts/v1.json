@@ -1,0 +1,387 @@
+[
+  {
+    "prompt_id": "geo-001",
+    "category": "A",
+    "text": "Return a JSON array of the top 3 coffee shops near Union Square, San Francisco. Each entry must have exactly these keys: place_name (string), address (string), lat (float), lng (float). Return only the JSON array with no other text.",
+    "expected_count": 3,
+    "search": false
+  },
+  {
+    "prompt_id": "geo-002",
+    "category": "A",
+    "text": "Return a JSON array of the 5 major museums in San Francisco. Each entry must have exactly these keys: place_name (string), address (string), lat (float), lng (float). Return only the JSON array with no other text.",
+    "expected_count": 5,
+    "search": false
+  },
+  {
+    "prompt_id": "geo-003",
+    "category": "A",
+    "text": "Return a JSON array of 4 iconic waterfront landmarks along the Embarcadero in San Francisco. Each entry must have exactly these keys: place_name (string), address (string), lat (float), lng (float). Return only the JSON array with no other text.",
+    "expected_count": 4,
+    "search": false
+  },
+  {
+    "prompt_id": "geo-004",
+    "category": "A",
+    "text": "Return a JSON array of 3 historic Beat Generation literary sites in North Beach, San Francisco (bars, bookstores, and venues associated with the Beat poets). Each entry must have exactly these keys: place_name (string), address (string), lat (float), lng (float). Return only the JSON array with no other text.",
+    "expected_count": 3,
+    "search": false
+  },
+  {
+    "prompt_id": "geo-005",
+    "category": "A",
+    "text": "Return a JSON array of 4 specialty independent coffee roasters in the Mission District and SoMa neighborhoods of San Francisco (do not include national chains). Each entry must have exactly these keys: place_name (string), address (string), lat (float), lng (float). Return only the JSON array with no other text.",
+    "expected_count": 4,
+    "search": false
+  },
+  {
+    "prompt_id": "geo-006",
+    "category": "A",
+    "text": "Return a JSON array of 3 well-known ice cream and frozen dessert shops in the Mission District, San Francisco. Each entry must have exactly these keys: place_name (string), address (string), lat (float), lng (float). Return only the JSON array with no other text.",
+    "expected_count": 3,
+    "search": false
+  },
+  {
+    "prompt_id": "geo-007",
+    "category": "A",
+    "text": "Return a JSON array of 4 iconic San Francisco viewpoints and scenic tourist attractions (e.g. painted Victorians, twisty streets, hilltop vistas). Each entry must have exactly these keys: place_name (string), address (string), lat (float), lng (float). Return only the JSON array with no other text.",
+    "expected_count": 4,
+    "search": false
+  },
+  {
+    "prompt_id": "geo-008",
+    "category": "A",
+    "text": "Return a JSON array of 3 major performing arts venues in the Civic Center area of San Francisco (concert halls, opera houses, auditoriums). Each entry must have exactly these keys: place_name (string), address (string), lat (float), lng (float). Return only the JSON array with no other text.",
+    "expected_count": 3,
+    "search": false
+  },
+  {
+    "prompt_id": "geo-009",
+    "category": "A",
+    "text": "Return a JSON array of 5 taquerias and authentic Mexican restaurants in the Mission District, San Francisco. Each entry must have exactly these keys: place_name (string), address (string), lat (float), lng (float). Return only the JSON array with no other text.",
+    "expected_count": 5,
+    "search": false
+  },
+  {
+    "prompt_id": "geo-010",
+    "category": "A",
+    "text": "Return a JSON array of 4 named cultural attractions inside Golden Gate Park, San Francisco (museums, gardens, conservatories). Each entry must have exactly these keys: place_name (string), address (string), lat (float), lng (float). Return only the JSON array with no other text.",
+    "expected_count": 4,
+    "search": false
+  },
+  {
+    "prompt_id": "geo-011",
+    "category": "A",
+    "text": "Return a JSON array of 3 art and contemporary history museums in SoMa, San Francisco. Each entry must have exactly these keys: place_name (string), address (string), lat (float), lng (float). Return only the JSON array with no other text.",
+    "expected_count": 3,
+    "search": false
+  },
+  {
+    "prompt_id": "geo-012",
+    "category": "A",
+    "text": "Return a JSON array of 3 independent artisan bakeries in San Francisco (not national or regional chains). Each entry must have exactly these keys: place_name (string), address (string), lat (float), lng (float). Return only the JSON array with no other text.",
+    "expected_count": 3,
+    "search": false
+  },
+  {
+    "prompt_id": "geo-013",
+    "category": "A",
+    "text": "Return a JSON array of 4 craft beer pubs and cocktail bars in the Mission District and Haight-Ashbury, San Francisco. Each entry must have exactly these keys: place_name (string), address (string), lat (float), lng (float). Return only the JSON array with no other text.",
+    "expected_count": 4,
+    "search": false
+  },
+  {
+    "prompt_id": "geo-014",
+    "category": "A",
+    "text": "Return a JSON array of 3 coastal landmarks and scenic sites along the western edge of San Francisco (Lands End, the Outer Richmond, and the area near the old Cliff House). Each entry must have exactly these keys: place_name (string), address (string), lat (float), lng (float). Return only the JSON array with no other text.",
+    "expected_count": 3,
+    "search": false
+  },
+  {
+    "prompt_id": "geo-015",
+    "category": "A",
+    "text": "Return a JSON array of 4 tourist attractions at or immediately adjacent to Fisherman's Wharf, San Francisco. Each entry must have exactly these keys: place_name (string), address (string), lat (float), lng (float). Return only the JSON array with no other text.",
+    "expected_count": 4,
+    "search": false
+  },
+  {
+    "prompt_id": "geojson-001",
+    "category": "B",
+    "text": "Return a GeoJSON FeatureCollection of the 3 main parks in San Francisco. Each Feature must include a Point geometry (lon, lat) and properties with: name (string), address (string). Return only valid GeoJSON with no other text.",
+    "expected_count": 3,
+    "search": false
+  },
+  {
+    "prompt_id": "geojson-002",
+    "category": "B",
+    "text": "Return a GeoJSON FeatureCollection representing the boundary polygon of Golden Gate Park, San Francisco. Use a Polygon geometry. Include name and address in properties. Return only valid GeoJSON with no other text.",
+    "expected_count": 1,
+    "search": false
+  },
+  {
+    "prompt_id": "geojson-003",
+    "category": "B",
+    "text": "Return a GeoJSON FeatureCollection of 4 art and history museums in SoMa, San Francisco. Each Feature must include a Point geometry (lon, lat) and properties with: name (string), address (string). Return only valid GeoJSON with no other text.",
+    "expected_count": 4,
+    "search": false
+  },
+  {
+    "prompt_id": "geojson-004",
+    "category": "B",
+    "text": "Return a GeoJSON FeatureCollection of 3 historic Beat Generation literary landmarks in North Beach, San Francisco. Each Feature must include a Point geometry (lon, lat) and properties with: name (string), address (string). Return only valid GeoJSON with no other text.",
+    "expected_count": 3,
+    "search": false
+  },
+  {
+    "prompt_id": "geojson-005",
+    "category": "B",
+    "text": "Return a GeoJSON FeatureCollection of 4 tourist attractions at Fisherman's Wharf, San Francisco. Each Feature must include a Point geometry (lon, lat) and properties with: name (string), address (string). Return only valid GeoJSON with no other text.",
+    "expected_count": 4,
+    "search": false
+  },
+  {
+    "prompt_id": "geojson-006",
+    "category": "B",
+    "text": "Return a GeoJSON FeatureCollection of 3 major performing arts venues in the Civic Center area of San Francisco. Each Feature must include a Point geometry (lon, lat) and properties with: name (string), address (string). Return only valid GeoJSON with no other text.",
+    "expected_count": 3,
+    "search": false
+  },
+  {
+    "prompt_id": "geojson-007",
+    "category": "B",
+    "text": "Return a GeoJSON FeatureCollection of 4 notable food and cultural venues in the Mission District, San Francisco. Each Feature must include a Point geometry (lon, lat) and properties with: name (string), address (string). Return only valid GeoJSON with no other text.",
+    "expected_count": 4,
+    "search": false
+  },
+  {
+    "prompt_id": "geojson-008",
+    "category": "B",
+    "text": "Return a GeoJSON FeatureCollection of 4 named cultural attractions inside Golden Gate Park, San Francisco. Each Feature must include a Point geometry (lon, lat) and properties with: name (string), address (string). Return only valid GeoJSON with no other text.",
+    "expected_count": 4,
+    "search": false
+  },
+  {
+    "prompt_id": "geojson-009",
+    "category": "B",
+    "text": "Return a GeoJSON FeatureCollection of 3 cultural landmarks in San Francisco's Chinatown. Each Feature must include a Point geometry (lon, lat) and properties with: name (string), address (string). Return only valid GeoJSON with no other text.",
+    "expected_count": 3,
+    "search": false
+  },
+  {
+    "prompt_id": "geojson-010",
+    "category": "B",
+    "text": "Return a GeoJSON FeatureCollection of 4 iconic San Francisco viewpoints and scenic tourist spots. Each Feature must include a Point geometry (lon, lat) and properties with: name (string), address (string). Return only valid GeoJSON with no other text.",
+    "expected_count": 4,
+    "search": false
+  },
+  {
+    "prompt_id": "geojson-011",
+    "category": "B",
+    "text": "Return a GeoJSON FeatureCollection of 3 historic places of worship and religious landmarks in San Francisco (cathedrals, historic missions, notable churches). Each Feature must include a Point geometry (lon, lat) and properties with: name (string), address (string). Return only valid GeoJSON with no other text.",
+    "expected_count": 3,
+    "search": false
+  },
+  {
+    "prompt_id": "geojson-012",
+    "category": "B",
+    "text": "Return a GeoJSON FeatureCollection of 5 neighbourhood parks across different San Francisco districts (one per neighbourhood). Each Feature must include a Point geometry (lon, lat) and properties with: name (string), address (string), neighbourhood (string). Return only valid GeoJSON with no other text.",
+    "expected_count": 5,
+    "search": false
+  },
+  {
+    "prompt_id": "geojson-013",
+    "category": "B",
+    "text": "Return a GeoJSON FeatureCollection of 3 historic theatres and entertainment venues in San Francisco. Each Feature must include a Point geometry (lon, lat) and properties with: name (string), address (string). Return only valid GeoJSON with no other text.",
+    "expected_count": 3,
+    "search": false
+  },
+  {
+    "prompt_id": "geojson-014",
+    "category": "B",
+    "text": "Return a GeoJSON FeatureCollection representing the boundary polygon of Buena Vista Park in San Francisco's Haight-Ashbury neighbourhood. Use a Polygon geometry. Include name and address in properties. Return only valid GeoJSON with no other text.",
+    "expected_count": 1,
+    "search": false
+  },
+  {
+    "prompt_id": "geojson-015",
+    "category": "B",
+    "text": "Return a GeoJSON FeatureCollection representing the boundary polygon of Mission Dolores Park in San Francisco. Use a Polygon geometry. Include name and address in properties. Return only valid GeoJSON with no other text.",
+    "expected_count": 1,
+    "search": false
+  },
+  {
+    "prompt_id": "poi-001",
+    "category": "C",
+    "text": "What are the best 3 brunch spots in the Mission District, San Francisco? For each place, describe what makes it special and who should visit.",
+    "expected_count": 3,
+    "search": true
+  },
+  {
+    "prompt_id": "poi-002",
+    "category": "C",
+    "text": "Recommend 4 rooftop bars in San Francisco suitable for a team happy hour. Include details on ambiance, price range, and neighborhood.",
+    "expected_count": 4,
+    "search": true
+  },
+  {
+    "prompt_id": "poi-003",
+    "category": "C",
+    "text": "What are the 4 best dim sum restaurants in San Francisco's Chinatown? For each, describe the standout dishes, typical wait times, and whether reservations are accepted.",
+    "expected_count": 4,
+    "search": true
+  },
+  {
+    "prompt_id": "poi-004",
+    "category": "C",
+    "text": "Recommend 3 cocktail bars in Hayes Valley, San Francisco. For each, describe the vibe, signature drinks, and best night to visit.",
+    "expected_count": 3,
+    "search": true
+  },
+  {
+    "prompt_id": "poi-005",
+    "category": "C",
+    "text": "What are the 4 best ramen shops in San Francisco? For each, describe the broth style, price range, and which neighborhood they are in.",
+    "expected_count": 4,
+    "search": true
+  },
+  {
+    "prompt_id": "poi-006",
+    "category": "C",
+    "text": "Recommend 3 brunch spots in North Beach, San Francisco. For each, describe the atmosphere, must-order dishes, and whether it suits a leisurely weekend morning.",
+    "expected_count": 3,
+    "search": true
+  },
+  {
+    "prompt_id": "poi-007",
+    "category": "C",
+    "text": "What are 3 good wine bars in Nob Hill, San Francisco? For each, describe the wine list focus, food options, and typical crowd.",
+    "expected_count": 3,
+    "search": true
+  },
+  {
+    "prompt_id": "poi-008",
+    "category": "C",
+    "text": "Recommend 3 locally-owned coffee shops in the Mission District, San Francisco — no national or regional chains. For each, describe what makes it a neighbourhood institution and who you will find there on a weekday morning.",
+    "expected_count": 3,
+    "search": true
+  },
+  {
+    "prompt_id": "poi-009",
+    "category": "C",
+    "text": "Suggest 4 date-night dinner restaurants in North Beach, San Francisco that feel authentic and are not tourist traps. For each, explain what makes it a genuine local favourite rather than a tourist destination.",
+    "expected_count": 4,
+    "search": true
+  },
+  {
+    "prompt_id": "poi-010",
+    "category": "C",
+    "text": "Recommend 3 dive bars or neighbourhood pubs in the Tenderloin, San Francisco that operate walk-in only with no reservation system. For each, describe the crowd, drink prices, and what makes it a Tenderloin original.",
+    "expected_count": 3,
+    "search": true
+  },
+  {
+    "prompt_id": "poi-011",
+    "category": "C",
+    "text": "Suggest 4 casual lunch spots in SoMa, San Francisco that have wheelchair-accessible entrances (step-free entry). For each, describe the cuisine, price range, and approximate location.",
+    "expected_count": 4,
+    "search": true
+  },
+  {
+    "prompt_id": "poi-012",
+    "category": "C",
+    "text": "Recommend 3 independent bookstores or record shops in Haight-Ashbury, San Francisco — no chain stores. For each, describe what makes it worth a visit and what you are likely to find there.",
+    "expected_count": 3,
+    "search": true
+  },
+  {
+    "prompt_id": "poi-013",
+    "category": "C",
+    "text": "I am a regular at Tartine Bakery in the Mission District and love its sourdough, pastry quality, and neighbourhood feel. What are 3 places in North Beach, San Francisco that offer a similar combination of excellent baked goods and local character? For each, explain what the parallel is.",
+    "expected_count": 3,
+    "search": true
+  },
+  {
+    "prompt_id": "poi-014",
+    "category": "C",
+    "text": "I love the unpretentious beer-garden dive-bar vibe at Zeitgeist in the Mission. Suggest 3 bars elsewhere in San Francisco with a similar feel — outdoor space, strong beer selection, no frills. For each, describe the location and what makes the vibe comparable.",
+    "expected_count": 3,
+    "search": true
+  },
+  {
+    "prompt_id": "poi-015",
+    "category": "C",
+    "text": "I am a regular visitor to the de Young Museum in Golden Gate Park. Recommend 3 smaller or more specialist San Francisco museums I would likely enjoy based on that preference. For each, explain why it pairs well with the de Young.",
+    "expected_count": 3,
+    "search": true
+  },
+  {
+    "prompt_id": "poi-016",
+    "category": "C",
+    "text": "I love dim sum in Chinatown for its communal, share-everything dining format. Suggest 3 restaurants in other San Francisco neighbourhoods that offer a similarly social, share-plates dining experience with a different cuisine. For each, name the neighbourhood and explain the communal format.",
+    "expected_count": 3,
+    "search": true
+  },
+  {
+    "prompt_id": "poi-017",
+    "category": "C",
+    "text": "I love the Exploratorium at Pier 15 for its hands-on, interactive exhibits. Recommend 4 other venues in San Francisco — museums, workshops, or experiences — where visitors actively participate rather than just observe. For each, describe the type of interaction and the target audience.",
+    "expected_count": 4,
+    "search": true
+  },
+  {
+    "prompt_id": "poi-018",
+    "category": "C",
+    "text": "Recommend 4 affordable dinner spots in the Castro, San Francisco, suitable for a date night and priced under $50 per person including drinks. For each, describe the cuisine, what to order, and the romantic or intimate qualities of the space.",
+    "expected_count": 4,
+    "search": true
+  },
+  {
+    "prompt_id": "poi-019",
+    "category": "C",
+    "text": "Suggest 3 upscale cocktail bars in Hayes Valley, San Francisco that feel refined but not pretentious — places where you can dress up or dress down and still feel comfortable. For each, describe the drink programme and the atmosphere.",
+    "expected_count": 3,
+    "search": true
+  },
+  {
+    "prompt_id": "poi-020",
+    "category": "C",
+    "text": "Recommend 4 neighbourhood coffee shops in the Richmond District, San Francisco — the kind of place locals use as a living room, not a third-wave Instagram backdrop. For each, describe the regulars, the space, and what to order.",
+    "expected_count": 4,
+    "search": true
+  },
+  {
+    "prompt_id": "poi-021",
+    "category": "C",
+    "text": "What are 3 budget lunch spots in SoMa, San Francisco, where a satisfying meal costs under $15 per person? For each, describe the cuisine, what to order, and whether there is a queue at peak times.",
+    "expected_count": 3,
+    "search": true
+  },
+  {
+    "prompt_id": "poi-022",
+    "category": "C",
+    "text": "Recommend 3 kid-friendly restaurants in the Castro, San Francisco that are genuinely welcoming to families with children — not just pizza places. For each, describe the menu, the noise level, and any features that make it easy with young kids.",
+    "expected_count": 3,
+    "search": true
+  },
+  {
+    "prompt_id": "poi-023",
+    "category": "C",
+    "text": "Suggest 4 tourist attractions at Fisherman's Wharf, San Francisco that are fully wheelchair accessible (step-free entry and accessible restrooms). For each, describe the experience and note any accessibility features that make it stand out.",
+    "expected_count": 4,
+    "search": true
+  },
+  {
+    "prompt_id": "poi-024",
+    "category": "C",
+    "text": "Recommend 3 spots in North Beach, San Francisco, that are comfortable for elderly visitors — minimal stairs, places to sit, and not too loud. For each, describe what makes it a pleasant and manageable experience for older adults.",
+    "expected_count": 3,
+    "search": true
+  },
+  {
+    "prompt_id": "poi-025",
+    "category": "C",
+    "text": "What are 4 family-friendly things to do on a Saturday afternoon in SoMa, San Francisco, with children between 5 and 12 years old? For each, describe the activity, cost, and how long it typically takes.",
+    "expected_count": 4,
+    "search": true
+  }
+]

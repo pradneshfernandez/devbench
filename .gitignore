@@ -1,0 +1,41 @@
+# Secrets / local config
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Virtualenvs
+.venv/
+venv/
+env/
+
+# Test / tooling caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# OSM data extracts (also covered by spatial/fixtures/.gitignore)
+*.pbf
+*.osm
+
+# Editor / OS noise
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# Local Claude Configs
+# Note: claude/rules/ is intentionally kept tracked — it documents shared project
+# conventions (provider + scoring rules). Only the local build specs and private
+# instructions below are ignored.
+claude/units
+CLAUDE.local.md

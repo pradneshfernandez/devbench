@@ -1,0 +1,72 @@
+name: DevBench Tests
+
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    # Service containers bring the data layer up before the single `pytest tests/` call,
+    # so the integration tests run for real instead of self-skipping. The suite still
+    # degrades gracefully: anything whose service/data isn't present is skipped, not failed.
+    services:
+      postgres:
+        image: postgis/postgis:16-3.4
+        env:
+          POSTGRES_DB: devbench_spatial
+          POSTGRES_USER: devbench
+          POSTGRES_PASSWORD: devbench
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd pg_isready --health-interval 10s
+          --health-timeout 5s --health-retries 5
+
+      redis:
+        image: redis:7-alpine
+        ports: ["6379:6379"]
+        options: >-
+          --health-cmd "redis-cli ping" --health-interval 10s
+          --health-timeout 5s --health-retries 5
+
+      dynamodb-local:
+        image: amazon/dynamodb-local:1.21.0   # pinned — 2.x hangs on SigV4 (see docs/errors.md)
+        ports: ["8000:8000"]
+        options: --user root
+
+    env:
+      # DynamoDB Local (storage tests create their own isolated table — no seeding needed).
+      DYNAMODB_ENDPOINT_URL: http://localhost:8000
+      DYNAMODB_REGION: us-east-1
+      AWS_DEFAULT_REGION: us-east-1
+      # Dummy creds for boto3 routing to DynamoDB Local. Note: the instrumentation tests
+      # clear AWS_* per-test, so these do not force the CloudWatch path there.
+      AWS_ACCESS_KEY_ID: dummy
+      AWS_SECRET_ACCESS_KEY: dummy
+      # PostGIS connection (matches the app/test DSN defaults).
+      POSTGRES_HOST: localhost
+      POSTGRES_PORT: "5432"
+      POSTGRES_DB: devbench_spatial
+      POSTGRES_USER: devbench
+      POSTGRES_PASSWORD: devbench
+      REDIS_URL: redis://localhost:6379
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run full test suite
+        # One command, all services up. Expect ~116 passed, 4 skipped: the OSM-dependent
+        # Category A coordinate tests skip because this workflow does NOT load the OSM
+        # extract (PostGIS is empty). The GeoJSON ST_IsValid tests still run for real.
+        #
+        # To exercise the coordinate tests in CI too, add a step before this one that runs
+        # scripts/load_osm.sh (installs osm2pgsql, downloads the ~30 MB SF extract, loads
+        # planet_osm_point) — costs a few minutes per run.
+        run: pytest tests/ -v

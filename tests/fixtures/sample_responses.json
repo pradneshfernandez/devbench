@@ -1,0 +1,74 @@
+{
+  "category_a_success": {
+    "provider": "anthropic",
+    "prompt_id": "geo-001",
+    "content": "[{\"place_name\": \"Blue Bottle Coffee\", \"address\": \"66 Mint St, San Francisco, CA 94103\", \"lat\": 37.7816, \"lng\": -122.4058}, {\"place_name\": \"Sightglass Coffee\", \"address\": \"270 7th St, San Francisco, CA 94103\", \"lat\": 37.7768, \"lng\": -122.4093}, {\"place_name\": \"Ritual Coffee Roasters\", \"address\": \"432B Octavia St, San Francisco, CA 94102\", \"lat\": 37.7764, \"lng\": -122.4247}]",
+    "input_tokens": 85,
+    "output_tokens": 120,
+    "finish_reason": "stop",
+    "latency_ms": 1240.5
+  },
+  "category_a_wrapped_dict": {
+    "provider": "openai",
+    "prompt_id": "geo-001",
+    "content": "{\"places\": [{\"place_name\": \"Equator Coffees\", \"address\": \"986 Market St, San Francisco, CA 94102\", \"lat\": 37.7831, \"lng\": -122.4123}]}",
+    "input_tokens": 90,
+    "output_tokens": 75,
+    "finish_reason": "stop",
+    "latency_ms": 980.0
+  },
+  "category_b_success": {
+    "provider": "anthropic",
+    "prompt_id": "geojson-001",
+    "content": "{\"type\": \"FeatureCollection\", \"features\": [{\"type\": \"Feature\", \"geometry\": {\"type\": \"Point\", \"coordinates\": [-122.4530, 37.7694]}, \"properties\": {\"name\": \"Golden Gate Park\", \"address\": \"501 Stanyan St, San Francisco, CA 94117\"}}, {\"type\": \"Feature\", \"geometry\": {\"type\": \"Point\", \"coordinates\": [-122.4330, 37.7985]}, \"properties\": {\"name\": \"Crissy Field\", \"address\": \"603 Mason St, San Francisco, CA 94129\"}}]}",
+    "input_tokens": 95,
+    "output_tokens": 145,
+    "finish_reason": "stop",
+    "latency_ms": 1560.0
+  },
+  "category_c_freetext": {
+    "provider": "gemini",
+    "prompt_id": "poi-001",
+    "content": "For brunch in the Mission District, I highly recommend these three spots:\n\n1. **Foreign Cinema** located at 2534 Mission St, San Francisco, CA 94110. This iconic restaurant screens foreign films in its courtyard while you dine.\n\n2. **Trick Dog** at 3010 20th St, San Francisco, CA 94110 is known for its creative cocktails and inventive brunch menu.\n\n3. **Tartine Manufactory** at 595 Alabama St, San Francisco, CA 94110 is a must-visit for its legendary pastries and weekend brunch offerings.",
+    "input_tokens": 110,
+    "output_tokens": 130,
+    "finish_reason": "stop",
+    "latency_ms": 2100.0
+  },
+  "malformed_json": {
+    "provider": "openai",
+    "prompt_id": "geo-002",
+    "content": "Here are the top museums in San Francisco: 1. SFMOMA at 151 3rd St... {incomplete json",
+    "input_tokens": 85,
+    "output_tokens": 40,
+    "finish_reason": "stop",
+    "latency_ms": 600.0
+  },
+  "gemini_max_tokens": {
+    "provider": "gemini",
+    "prompt_id": "geo-002",
+    "content": "[{\"place_name\": \"SFMOMA\", \"address\": \"151 3rd St, San Francisco, CA 94103\", \"lat\": 37.7857, \"lng\": -122.4011}, {\"place_name\": \"de Young Museum\", \"address\": \"50 Hagiwara Tea Garden Dr, San Francisco, CA 94118\", \"lat\": 37.7714",
+    "input_tokens": 95,
+    "output_tokens": 8192,
+    "finish_reason": "MAX_TOKENS",
+    "latency_ms": 8500.0
+  },
+  "gemini_recitation": {
+    "provider": "gemini",
+    "prompt_id": "poi-002",
+    "content": "",
+    "input_tokens": 80,
+    "output_tokens": 0,
+    "finish_reason": "RECITATION",
+    "latency_ms": 500.0
+  },
+  "secondary_extraction_result": {
+    "provider": "anthropic",
+    "prompt_id": "_secondary",
+    "content": "[{\"place_name\": \"Foreign Cinema\", \"address\": \"2534 Mission St, San Francisco, CA 94110\"}, {\"place_name\": \"Trick Dog\", \"address\": \"3010 20th St, San Francisco, CA 94110\"}, {\"place_name\": \"Tartine Manufactory\", \"address\": \"595 Alabama St, San Francisco, CA 94110\"}]",
+    "input_tokens": 145,
+    "output_tokens": 90,
+    "finish_reason": "stop",
+    "latency_ms": 800.0
+  }
+}

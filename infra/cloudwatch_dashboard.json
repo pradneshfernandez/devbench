@@ -1,0 +1,129 @@
+{
+  "widgets": [
+    {
+      "type": "text",
+      "x": 0,
+      "y": 0,
+      "width": 24,
+      "height": 2,
+      "properties": {
+        "markdown": "# DevBench — VOYGR Phase 2 Eval\nOperational telemetry for the Extract → Verify → Score pipeline. Namespace: **DevBench**. Metrics emit from `instrumentation/metrics.py`; absent AWS creds fall back to stdout."
+      }
+    },
+    {
+      "type": "metric",
+      "x": 0,
+      "y": 2,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "title": "Throughput — entities validated/min (Category C)",
+        "view": "timeSeries",
+        "stacked": false,
+        "region": "us-east-1",
+        "stat": "Sum",
+        "period": 60,
+        "yAxis": { "left": { "label": "entities", "min": 0 } },
+        "metrics": [
+          ["DevBench", "benchmark.throughput", "Category", "C", { "label": "Cat C throughput" }]
+        ]
+      }
+    },
+    {
+      "type": "metric",
+      "x": 12,
+      "y": 2,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "title": "Error rate by provider",
+        "view": "timeSeries",
+        "stacked": false,
+        "region": "us-east-1",
+        "stat": "Sum",
+        "period": 300,
+        "yAxis": { "left": { "label": "errors", "min": 0 } },
+        "metrics": [
+          ["DevBench", "benchmark.error_rate", "Provider", "anthropic", { "label": "anthropic" }],
+          ["...", "openai", { "label": "openai" }],
+          ["...", "gemini", { "label": "gemini" }]
+        ]
+      }
+    },
+    {
+      "type": "metric",
+      "x": 0,
+      "y": 8,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "title": "VOYGR call latency — p50 / p95 (ms)",
+        "view": "timeSeries",
+        "stacked": false,
+        "region": "us-east-1",
+        "period": 60,
+        "yAxis": { "left": { "label": "ms", "min": 0 } },
+        "metrics": [
+          ["DevBench", "benchmark.latency.p50", { "stat": "Average", "label": "p50" }],
+          ["DevBench", "benchmark.latency.p95", { "stat": "Average", "label": "p95" }]
+        ]
+      }
+    },
+    {
+      "type": "metric",
+      "x": 12,
+      "y": 8,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "title": "Estimated cost (USD) by provider",
+        "view": "timeSeries",
+        "stacked": true,
+        "region": "us-east-1",
+        "stat": "Sum",
+        "period": 300,
+        "yAxis": { "left": { "label": "USD", "min": 0 } },
+        "metrics": [
+          ["DevBench", "benchmark.cost_usd", "Provider", "anthropic", { "label": "anthropic" }],
+          ["...", "openai", { "label": "openai" }],
+          ["...", "gemini", { "label": "gemini" }]
+        ]
+      }
+    },
+    {
+      "type": "metric",
+      "x": 0,
+      "y": 14,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "title": "Cost per caught error (USD / VOYGR-caught flaw)",
+        "view": "singleValue",
+        "region": "us-east-1",
+        "period": 86400,
+        "metrics": [
+          ["DevBench", "benchmark.cost_usd", { "stat": "Sum", "label": "total cost", "id": "cost", "visible": false }],
+          ["DevBench", "benchmark.throughput", "Category", "C", { "stat": "Sum", "label": "entities validated", "id": "thru", "visible": false }],
+          [{ "expression": "cost / thru", "label": "USD per entity validated", "id": "cpe" }]
+        ]
+      }
+    },
+    {
+      "type": "metric",
+      "x": 12,
+      "y": 14,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "title": "Total entities validated (rolling 24h)",
+        "view": "singleValue",
+        "region": "us-east-1",
+        "stat": "Sum",
+        "period": 86400,
+        "metrics": [
+          ["DevBench", "benchmark.throughput", "Category", "C", { "label": "Cat C entities" }]
+        ]
+      }
+    }
+  ]
+}
